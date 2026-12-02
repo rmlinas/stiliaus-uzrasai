@@ -1,0 +1,84 @@
+:root {
+  --primary: #1C1C1C;
+  --secondary: #D8A7B1;
+  --accent: #8C7B75;
+  --bg: #F5EFEA;
+  --surface: #FBF8F5;
+  --text: #1C1C1C;
+  --muted: #5C504B;
+  --border: #E3D8D0;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+h1, h2, h3, .masthead-title { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; }
+a { color: var(--primary); text-decoration-color: var(--secondary); text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--primary); }
+.topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+.topbar-inner {
+  max-width: 1080px; margin: 0 auto; padding: 1.15rem 1.25rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+}
+.brand {
+  text-decoration: none; color: var(--primary);
+  font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 1.85rem; line-height: 1.1;
+  position: relative; padding-bottom: 0.35rem;
+}
+.brand::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 60%; height: 1.5px; background: var(--secondary);
+}
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--primary); }
+.hero { border-bottom: 1px solid var(--border); background: linear-gradient(120deg, #F5EFEA 55%, #EFE5DD 100%); }
+.hero-inner {
+  max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center;
+}
+.hero h1 { margin: 0 0 0.5rem; font-style: italic; font-size: clamp(2.2rem, 4.5vw, 3.3rem); line-height: 1.08; }
+.rose-rule { width: 120px; height: 1.5px; background: var(--secondary); margin: 0.75rem 0 1.1rem; }
+.hero p { margin: 0; color: var(--muted); max-width: 50ch; font-size: 0.98rem; }
+.hero-art { display: flex; justify-content: flex-end; }
+.hero-art svg { max-width: 100%; height: auto; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.narrow { max-width: 640px; margin: 0 auto; }
+.mag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin: 1.5rem 0 3rem; }
+.mag-card {
+  background: var(--surface); border: 1px solid var(--border); padding: 1.6rem;
+  text-decoration: none; color: var(--text); display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 210px; position: relative;
+}
+.mag-card:hover { border-color: var(--secondary); }
+.size-tag {
+  align-self: flex-start; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0.2rem 0.55rem; border: 1px solid var(--border); background: var(--bg); color: var(--muted); margin-bottom: 1rem;
+}
+.mag-card h3 { margin: 0 0 0.5rem; font-size: 1.55rem; font-style: italic; }
+.mag-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.editorial-box {
+  background: var(--surface); border-top: 2px solid var(--secondary); border-bottom: 1px solid var(--border);
+  padding: 1.5rem 1.75rem; margin: 2rem 0;
+}
+.editorial-box h2 { margin-top: 0; font-style: italic; }
+.table-wrap { overflow-x: auto; margin: 1.25rem 0 2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--surface); }
+th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.article-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; }
+.article-list li { background: var(--surface); border: 1px solid var(--border); padding: 1.1rem 1.3rem; }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 2rem 1.25rem; font-size: 0.85rem; color: var(--muted); }
+.footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--primary); }
+@media (max-width: 720px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { justify-content: flex-start; }
+  .mag-grid { grid-template-columns: 1fr; }
+}
