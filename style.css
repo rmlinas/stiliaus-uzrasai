@@ -243,6 +243,103 @@ a {
   cursor: pointer;
 }
 
+/* Editorial article cards (home + section pages) */
+.article-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.35rem;
+  margin: 1rem 0 2.2rem;
+}
+.article-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.article-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+.article-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-alt, var(--surface));
+  border-bottom: 1px solid var(--border);
+}
+.article-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.article-card:hover .article-card-media img {
+  transform: scale(1.02);
+}
+.article-card-body {
+  padding: 1.1rem 1.25rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+.article-card-body h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.32;
+  color: var(--text);
+}
+.article-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.article-card-meta {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Article cover (1200x630) & inline editorial photo (1200x800) */
+.article-cover {
+  margin: 0 0 2rem;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, var(--surface));
+  box-shadow: var(--shadow-card);
+}
+.article-cover img {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+.article-inline {
+  margin: 2rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt, var(--surface));
+  box-shadow: var(--shadow-card);
+}
+.article-inline img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
 /* Status pills */
 .pill {
   display: inline-flex;
